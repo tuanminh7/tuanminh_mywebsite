@@ -4,206 +4,186 @@
 
 {% block extra_css %}
 <style>
-/* ===== ENCRYPTION PAGE - MODERN DARK DESIGN ===== */
-:root {
-    --green-primary: #00ff88;
-    --green-secondary: #00cc6a;
-    --green-glow: rgba(0, 255, 136, 0.3);
-    --dark-bg: #0a0e27;
-    --dark-card: #1a1f3a;
-    --dark-lighter: #252b4a;
-    --text-white: #ffffff;
-    --text-gray: #b8c5d6;
-}
+/* ===== ENCRYPTION PAGE STYLES ===== */
 
+/* Override main content padding for full-width background */
 .encryption-wrapper {
-    background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
-    min-height: 100vh;
-    padding: 3rem 0;
-    margin: -2rem -20px 0;
+    margin: -40px -20px 0;
+    padding: 60px 20px 40px;
+    background: var(--bg);
+    min-height: calc(100vh - 140px);
 }
 
 /* ===== PAGE HEADER ===== */
 .page-header-encryption {
     text-align: center;
-    margin-bottom: 4rem;
-    padding: 2rem;
+    margin-bottom: 50px;
 }
 
 .page-header-encryption h1 {
-    font-size: 3rem;
-    color: var(--green-primary);
-    font-weight: 800;
-    margin-bottom: 1rem;
-    text-shadow: 0 0 20px var(--green-glow);
+    font-size: 2.5rem;
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 15px;
 }
 
 .page-header-encryption p {
-    font-size: 1.2rem;
-    color: var(--text-gray);
+    font-size: 1.1rem;
+    color: var(--text-secondary);
 }
 
-/* ===== MAIN CONTAINER ===== */
+/* ===== GRID LAYOUT ===== */
 .encryption-container-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
     max-width: 1400px;
     margin: 0 auto;
-    padding: 0 2rem;
 }
 
-/* ===== SECTION CARDS ===== */
+.full-width-card {
+    grid-column: 1 / -1;
+}
+
+/* ===== CARDS ===== */
 .encrypt-card {
-    background: var(--dark-card);
-    border-radius: 16px;
-    padding: 2.5rem;
-    border: 1px solid rgba(0, 255, 136, 0.1);
-    transition: all 0.4s ease;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 30px;
+    transition: all 0.3s ease;
 }
 
 .encrypt-card:hover {
-    border-color: var(--green-primary);
-    box-shadow: 0 10px 40px var(--green-glow);
+    border-color: var(--primary);
+    box-shadow: 0 4px 20px rgba(0, 201, 109, 0.1);
 }
 
 .card-header-encrypt {
-    margin-bottom: 2rem;
-    padding-bottom: 1.5rem;
-    border-bottom: 2px solid rgba(0, 255, 136, 0.2);
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .card-header-encrypt h2 {
-    font-size: 1.8rem;
-    color: var(--text-white);
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
+    font-size: 1.5rem;
+    color: var(--text);
+    font-weight: 600;
 }
 
 .card-badge {
     display: inline-block;
-    padding: 0.4rem 1rem;
-    background: rgba(0, 255, 136, 0.1);
-    border: 1px solid var(--green-primary);
+    padding: 6px 14px;
+    background: rgba(0, 201, 109, 0.1);
+    border: 1px solid var(--primary);
     border-radius: 20px;
     font-size: 0.75rem;
-    color: var(--green-primary);
+    color: var(--primary);
     font-weight: 600;
+    text-transform: uppercase;
 }
 
 /* ===== UPLOAD AREA ===== */
 .upload-zone {
-    border: 2px dashed rgba(0, 255, 136, 0.3);
+    border: 2px dashed var(--border);
     border-radius: 12px;
-    padding: 3rem 2rem;
+    padding: 40px 30px;
     text-align: center;
     transition: all 0.3s ease;
     cursor: pointer;
-    background: rgba(0, 255, 136, 0.02);
-    position: relative;
-    overflow: hidden;
-}
-
-.upload-zone::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.1), transparent);
-    transition: left 0.5s ease;
-}
-
-.upload-zone:hover::before {
-    left: 100%;
+    background: var(--bg);
 }
 
 .upload-zone:hover {
-    border-color: var(--green-primary);
-    background: rgba(0, 255, 136, 0.05);
+    border-color: var(--primary);
+    background: var(--bg-secondary);
 }
 
 .upload-zone.dragover {
-    border-color: var(--green-primary);
-    background: rgba(0, 255, 136, 0.1);
-    transform: scale(1.02);
-}
-
-.upload-placeholder {
-    position: relative;
-    z-index: 2;
+    border-color: var(--primary);
+    background: rgba(0, 201, 109, 0.05);
+    transform: scale(1.01);
 }
 
 .upload-visual {
     width: 100px;
     height: 100px;
-    margin: 0 auto 1.5rem;
-    background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 255, 136, 0.05));
+    margin: 0 auto 20px;
+    background: var(--bg-secondary);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 2.5rem;
-    color: var(--green-primary);
-    border: 3px solid rgba(0, 255, 136, 0.3);
+    font-size: 2rem;
+    color: var(--primary);
+    border: 3px solid var(--border);
+    font-weight: 700;
 }
 
 .upload-text-main {
-    font-size: 1.3rem;
-    color: var(--text-white);
+    font-size: 1.2rem;
+    color: var(--text);
     font-weight: 600;
-    margin-bottom: 0.5rem;
+    margin-bottom: 8px;
 }
 
 .upload-text-hint {
-    font-size: 0.95rem;
-    color: var(--text-gray);
-    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
 }
 
 .btn-upload {
-    padding: 0.9rem 2.5rem;
-    background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
-    color: var(--dark-bg);
+    padding: 10px 28px;
+    background: var(--primary);
+    color: white;
     border: none;
-    border-radius: 8px;
-    font-weight: 700;
+    border-radius: 6px;
+    font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 1rem;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
 }
 
 .btn-upload:hover {
+    background: var(--primary-hover);
     transform: translateY(-2px);
-    box-shadow: 0 5px 20px var(--green-glow);
 }
 
 /* ===== IMAGE PREVIEW ===== */
 .image-preview-box {
-    margin-top: 2rem;
+    margin-top: 25px;
     display: none;
 }
 
 .image-preview-box.active {
     display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .preview-title {
-    font-size: 1.1rem;
-    color: var(--text-white);
+    font-size: 1rem;
+    color: var(--text);
     font-weight: 600;
-    margin-bottom: 1rem;
+    margin-bottom: 15px;
 }
 
 .preview-img-wrapper {
-    border-radius: 12px;
+    border-radius: 8px;
     overflow: hidden;
-    border: 2px solid rgba(0, 255, 136, 0.2);
-    margin-bottom: 1rem;
-    background: var(--dark-bg);
+    border: 1px solid var(--border);
+    margin-bottom: 15px;
+    background: var(--bg-secondary);
 }
 
 .preview-img-wrapper img {
@@ -214,68 +194,68 @@
 
 .image-info-box {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
 }
 
 .info-item {
-    background: var(--dark-bg);
-    padding: 1rem;
+    background: var(--bg-secondary);
+    padding: 12px;
     border-radius: 8px;
-    border-left: 3px solid var(--green-primary);
+    border-left: 3px solid var(--primary);
 }
 
 .info-label {
-    font-size: 0.85rem;
-    color: var(--text-gray);
-    margin-bottom: 0.3rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
 }
 
 .info-value {
-    font-size: 1.1rem;
-    color: var(--text-white);
+    font-size: 1rem;
+    color: var(--text);
     font-weight: 600;
 }
 
 /* ===== FORM CONTROLS ===== */
 .form-group-encrypt {
-    margin-bottom: 1.5rem;
+    margin-bottom: 20px;
 }
 
 .form-label-encrypt {
     display: block;
-    font-size: 0.95rem;
-    color: var(--text-white);
+    font-size: 0.9rem;
+    color: var(--text);
     font-weight: 600;
-    margin-bottom: 0.75rem;
+    margin-bottom: 8px;
 }
 
 .form-control-encrypt {
     width: 100%;
-    padding: 0.9rem 1.2rem;
-    background: var(--dark-bg);
-    border: 1px solid rgba(0, 255, 136, 0.2);
-    border-radius: 8px;
-    color: var(--text-white);
-    font-size: 1rem;
-    transition: all 0.3s ease;
+    padding: 12px 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
 }
 
 .form-control-encrypt:focus {
     outline: none;
-    border-color: var(--green-primary);
-    box-shadow: 0 0 0 3px var(--green-glow);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 201, 109, 0.1);
 }
 
 .form-control-encrypt option {
-    background: var(--dark-card);
-    color: var(--text-white);
+    background: var(--bg-card);
+    color: var(--text);
 }
 
 .form-hint {
-    font-size: 0.85rem;
-    color: var(--text-gray);
-    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-top: 6px;
     display: block;
 }
 
@@ -288,21 +268,21 @@ textarea.form-control-encrypt {
 /* ===== BUTTONS ===== */
 .btn-encrypt-primary {
     width: 100%;
-    padding: 1.1rem;
-    background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
-    color: var(--dark-bg);
+    padding: 14px;
+    background: var(--primary);
+    color: white;
     border: none;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 1.1rem;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 1rem;
     cursor: pointer;
-    transition: all 0.3s ease;
-    margin-top: 1rem;
+    transition: all 0.2s ease;
+    margin-top: 10px;
 }
 
 .btn-encrypt-primary:hover:not(:disabled) {
+    background: var(--primary-hover);
     transform: translateY(-2px);
-    box-shadow: 0 5px 25px var(--green-glow);
 }
 
 .btn-encrypt-primary:disabled {
@@ -312,56 +292,53 @@ textarea.form-control-encrypt {
 
 .btn-encrypt-warning {
     width: 100%;
-    padding: 1.1rem;
-    background: linear-gradient(135deg, #ffa500, #ff8c00);
-    color: var(--dark-bg);
+    padding: 14px;
+    background: #ff9800;
+    color: white;
     border: none;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 1.1rem;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    margin-top: 1rem;
-}
-
-.btn-encrypt-warning:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 25px rgba(255, 165, 0, 0.4);
-}
-
-/* ===== RESULT SECTION ===== */
-.full-width-card {
-    grid-column: 1 / -1;
-}
-
-.result-tabs {
-    display: flex;
-    gap: 1rem;
-    margin-bottom: 2rem;
-    border-bottom: 2px solid rgba(0, 255, 136, 0.1);
-}
-
-.tab-button {
-    padding: 1rem 2rem;
-    background: transparent;
-    border: none;
-    color: var(--text-gray);
+    border-radius: 6px;
     font-weight: 600;
     font-size: 1rem;
     cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 10px;
+}
+
+.btn-encrypt-warning:hover {
+    background: #f57c00;
+    transform: translateY(-2px);
+}
+
+/* ===== TABS ===== */
+.result-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--border);
+}
+
+.tab-button {
+    padding: 12px 24px;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
     border-bottom: 3px solid transparent;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
     position: relative;
     bottom: -2px;
 }
 
 .tab-button.active {
-    color: var(--green-primary);
-    border-bottom-color: var(--green-primary);
+    color: var(--primary);
+    border-bottom-color: var(--primary);
 }
 
 .tab-button:hover {
-    color: var(--text-white);
+    color: var(--text);
+    background: var(--bg-secondary);
 }
 
 .tab-content-panel {
@@ -372,46 +349,49 @@ textarea.form-control-encrypt {
     display: block;
 }
 
+/* ===== RESULT ACTIONS ===== */
 .result-actions {
     display: flex;
-    gap: 1rem;
-    margin-top: 1.5rem;
+    gap: 12px;
+    margin-top: 20px;
     flex-wrap: wrap;
 }
 
 .btn-action {
-    padding: 0.9rem 2rem;
-    background: rgba(0, 255, 136, 0.1);
-    color: var(--green-primary);
-    border: 1px solid var(--green-primary);
-    border-radius: 8px;
+    padding: 10px 24px;
+    background: var(--bg-secondary);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
 }
 
 .btn-action:hover {
-    background: var(--green-primary);
-    color: var(--dark-bg);
+    background: var(--bg-card);
+    border-color: var(--primary);
+    color: var(--primary);
 }
 
 .btn-action-primary {
-    background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
-    color: var(--dark-bg);
+    background: var(--primary);
+    color: white;
     border: none;
 }
 
 .btn-action-primary:hover {
+    background: var(--primary-hover);
     transform: translateY(-2px);
-    box-shadow: 0 5px 20px var(--green-glow);
 }
 
 /* ===== CODE DISPLAY ===== */
 .code-display-box {
-    background: var(--dark-bg);
+    background: var(--bg);
     border-radius: 8px;
-    padding: 1.5rem;
-    border: 1px solid rgba(0, 255, 136, 0.2);
+    padding: 20px;
+    border: 1px solid var(--border);
 }
 
 .code-display-box textarea {
@@ -419,43 +399,48 @@ textarea.form-control-encrypt {
     min-height: 300px;
     background: transparent;
     border: none;
-    color: var(--green-primary);
+    color: var(--primary);
     font-family: 'Courier New', monospace;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     resize: vertical;
+    line-height: 1.5;
 }
 
 .code-display-box textarea:focus {
     outline: none;
 }
 
-/* ===== NO RESULT STATE ===== */
+/* ===== EMPTY STATE ===== */
 .no-result-state {
     text-align: center;
-    padding: 4rem 2rem;
+    padding: 60px 30px;
 }
 
 .no-result-visual {
-    width: 150px;
-    height: 150px;
-    margin: 0 auto 2rem;
-    background: rgba(0, 255, 136, 0.05);
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 25px;
+    background: var(--bg-secondary);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 3px dashed rgba(0, 255, 136, 0.2);
+    border: 3px dashed var(--border);
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    font-weight: 700;
 }
 
 .no-result-text {
-    font-size: 1.2rem;
-    color: var(--text-white);
-    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+    color: var(--text);
+    margin-bottom: 8px;
+    font-weight: 600;
 }
 
 .no-result-hint {
-    font-size: 1rem;
-    color: var(--text-gray);
+    font-size: 0.95rem;
+    color: var(--text-secondary);
 }
 
 /* ===== RESPONSIVE ===== */
@@ -470,26 +455,45 @@ textarea.form-control-encrypt {
 }
 
 @media (max-width: 768px) {
+    .encryption-wrapper {
+        margin: -40px -20px 0;
+        padding: 40px 20px;
+    }
+    
     .page-header-encryption h1 {
         font-size: 2rem;
     }
     
+    .page-header-encryption p {
+        font-size: 1rem;
+    }
+    
     .encrypt-card {
-        padding: 1.5rem;
+        padding: 20px;
+    }
+    
+    .card-header-encrypt {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .upload-zone {
+        padding: 30px 20px;
+    }
+    
+    .upload-visual {
+        width: 80px;
+        height: 80px;
+        font-size: 1.5rem;
     }
     
     .result-tabs {
-        flex-direction: column;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
     }
     
     .tab-button {
-        border-bottom: none;
-        border-left: 3px solid transparent;
-        text-align: left;
-    }
-    
-    .tab-button.active {
-        border-left-color: var(--green-primary);
+        white-space: nowrap;
     }
     
     .result-actions {
@@ -499,6 +503,28 @@ textarea.form-control-encrypt {
     .btn-action {
         width: 100%;
     }
+    
+    .image-info-box {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-header-encryption h1 {
+        font-size: 1.5rem;
+    }
+    
+    .card-header-encrypt h2 {
+        font-size: 1.2rem;
+    }
+    
+    .upload-text-main {
+        font-size: 1rem;
+    }
+    
+    .upload-text-hint {
+        font-size: 0.85rem;
+    }
 }
 </style>
 {% endblock %}
@@ -506,7 +532,7 @@ textarea.form-control-encrypt {
 {% block content %}
 <div class="encryption-wrapper">
     <div class="page-header-encryption">
-        <h1>Mã hóa ảnh</h1>
+        <h1> Mã hóa ảnh</h1>
         <p>Bảo mật hình ảnh của bạn một cách đơn giản, nhanh chóng và an toàn</p>
     </div>
 
@@ -514,16 +540,14 @@ textarea.form-control-encrypt {
         <!-- Upload Section -->
         <div class="encrypt-card">
             <div class="card-header-encrypt">
-                <h2>
-                    Tải ảnh lên
-                    <span class="card-badge">Bước 1</span>
-                </h2>
+                <h2>Tải ảnh lên</h2>
+                <span class="card-badge">Bước 1</span>
             </div>
             
             <div class="upload-zone" id="uploadArea" onclick="document.getElementById('imageInput').click()">
                 <input type="file" id="imageInput" accept="image/*" hidden>
                 <div class="upload-placeholder">
-                    <div class="upload-visual">IMG</div>
+                    <div class="upload-visual"></div>
                     <p class="upload-text-main">Nhấn hoặc kéo thả ảnh vào đây</p>
                     <p class="upload-text-hint">Hỗ trợ: JPG, PNG, GIF (Tối đa 5MB)</p>
                     <button type="button" class="btn-upload">Chọn ảnh từ máy tính</button>
@@ -552,10 +576,8 @@ textarea.form-control-encrypt {
         <!-- Encryption Options -->
         <div class="encrypt-card">
             <div class="card-header-encrypt">
-                <h2>
-                    Tùy chọn mã hóa
-                    <span class="card-badge">Bước 2</span>
-                </h2>
+                <h2>Tùy chọn mã hóa</h2>
+                <span class="card-badge">Bước 2</span>
             </div>
             
             <div class="form-group-encrypt">
@@ -576,17 +598,15 @@ textarea.form-control-encrypt {
             </div>
             
             <button type="button" class="btn-encrypt-primary" onclick="encryptImage()" id="encryptBtn" disabled>
-                Bắt đầu mã hóa
+                 Bắt đầu mã hóa
             </button>
         </div>
 
         <!-- Result Section -->
         <div class="encrypt-card full-width-card">
             <div class="card-header-encrypt">
-                <h2>
-                    Kết quả mã hóa
-                    <span class="card-badge">Bước 3</span>
-                </h2>
+                <h2>Kết quả mã hóa</h2>
+                <span class="card-badge">Bước 3</span>
             </div>
             
             <div id="encryptedResult" style="display: none;">
@@ -602,10 +622,10 @@ textarea.form-control-encrypt {
                     </div>
                     <div class="result-actions">
                         <button class="btn-action btn-action-primary" onclick="downloadEncryptedImage()">
-                            Tải ảnh đã mã hóa
+                             Tải ảnh đã mã hóa
                         </button>
                         <button class="btn-action" onclick="copyToClipboard()">
-                            Copy mã Base64
+                             Copy mã Base64
                         </button>
                     </div>
                 </div>
@@ -617,14 +637,14 @@ textarea.form-control-encrypt {
                     </div>
                     <div class="result-actions">
                         <button class="btn-action" onclick="copyCode()">
-                            Copy toàn bộ mã
+                             Copy toàn bộ mã
                         </button>
                     </div>
                 </div>
             </div>
             
             <div id="noResult" class="no-result-state">
-                <div class="no-result-visual">WAIT</div>
+                <div class="no-result-visual"></div>
                 <p class="no-result-text">Chưa có kết quả mã hóa</p>
                 <p class="no-result-hint">Vui lòng tải ảnh lên và chọn phương pháp mã hóa để bắt đầu</p>
             </div>
@@ -633,10 +653,8 @@ textarea.form-control-encrypt {
         <!-- Decryption Section -->
         <div class="encrypt-card full-width-card">
             <div class="card-header-encrypt">
-                <h2>
-                    Giải mã ảnh
-                    <span class="card-badge">Công cụ phụ</span>
-                </h2>
+                <h2>Giải mã ảnh</h2>
+                <span class="card-badge">Công cụ phụ</span>
             </div>
             
             <div class="form-group-encrypt">
@@ -653,7 +671,7 @@ textarea.form-control-encrypt {
             </div>
             
             <button type="button" class="btn-encrypt-warning" onclick="decryptImage()">
-                Giải mã ngay
+                 Giải mã ngay
             </button>
             
             <div id="decryptedResult" class="image-preview-box">
@@ -662,7 +680,7 @@ textarea.form-control-encrypt {
                     <img id="decryptedImage" src="" alt="Decrypted Image">
                 </div>
                 <button class="btn-encrypt-primary" onclick="downloadDecryptedImage()">
-                    Tải ảnh đã giải mã
+                    ⬇ Tải ảnh đã giải mã
                 </button>
             </div>
         </div>
@@ -678,7 +696,7 @@ document.getElementById('imageInput').addEventListener('change', function(e) {
     const file = e.target.files[0];
     if (file) {
         if (file.size > 5 * 1024 * 1024) {
-            alert('Kích thước file quá lớn! Vui lòng chọn ảnh nhỏ hơn 5MB');
+            alert(' Kích thước file quá lớn! Vui lòng chọn ảnh nhỏ hơn 5MB');
             return;
         }
         
@@ -715,13 +733,15 @@ uploadArea.addEventListener('drop', function(e) {
         const input = document.getElementById('imageInput');
         input.files = e.dataTransfer.files;
         input.dispatchEvent(new Event('change'));
+    } else {
+        alert(' Vui lòng chọn file ảnh hợp lệ!');
     }
 });
 
 // Encrypt image function
 function encryptImage() {
     if (!originalImageData) {
-        alert('Vui lòng chọn ảnh trước!');
+        alert(' Vui lòng chọn ảnh trước!');
         return;
     }
     
@@ -736,7 +756,7 @@ function encryptImage() {
     document.getElementById('encryptedResult').style.display = 'block';
     document.getElementById('noResult').style.display = 'none';
     
-    alert('Mã hóa thành công!');
+    alert(' Mã hóa thành công!');
 }
 
 // Decrypt image function
@@ -745,14 +765,22 @@ function decryptImage() {
     const key = document.getElementById('decryptKey').value;
     
     if (!code) {
-        alert('Vui lòng nhập mã cần giải mã!');
+        alert(' Vui lòng nhập mã cần giải mã!');
         return;
     }
     
-    document.getElementById('decryptedImage').src = code;
-    document.getElementById('decryptedResult').classList.add('active');
+    if (!key) {
+        alert(' Vui lòng nhập khóa giải mã!');
+        return;
+    }
     
-    alert('Giải mã thành công!');
+    try {
+        document.getElementById('decryptedImage').src = code;
+        document.getElementById('decryptedResult').classList.add('active');
+        alert(' Giải mã thành công!');
+    } catch (error) {
+        alert(' Giải mã thất bại! Vui lòng kiểm tra mã và khóa.');
+    }
 }
 
 // Tab switching
@@ -771,17 +799,28 @@ function showTab(tabName) {
 
 // Download functions
 function downloadEncryptedImage() {
+    if (!encryptedImageData) {
+        alert(' Chưa có ảnh để tải xuống!');
+        return;
+    }
     const link = document.createElement('a');
     link.href = encryptedImageData;
-    link.download = 'encrypted_image.png';
+    link.download = 'encrypted_image_' + Date.now() + '.png';
     link.click();
+    alert(' Đang tải xuống...');
 }
 
 function downloadDecryptedImage() {
+    const img = document.getElementById('decryptedImage').src;
+    if (!img) {
+        alert(' Chưa có ảnh để tải xuống!');
+        return;
+    }
     const link = document.createElement('a');
-    link.href = document.getElementById('decryptedImage').src;
-    link.download = 'decrypted_image.png';
+    link.href = img;
+    link.download = 'decrypted_image_' + Date.now() + '.png';
     link.click();
+    alert(' Đang tải xuống...');
 }
 
 // Copy functions
@@ -791,9 +830,18 @@ function copyToClipboard() {
 
 function copyCode() {
     const code = document.getElementById('encryptedCode');
+    if (!code.value) {
+        alert(' Chưa có mã để copy!');
+        return;
+    }
     code.select();
     document.execCommand('copy');
-    alert('Đã copy mã vào clipboard!');
+    alert(' Đã copy mã vào clipboard!');
 }
+
+// Prevent clicking on upload area from bubbling
+document.getElementById('imageInput').addEventListener('click', function(e) {
+    e.stopPropagation();
+});
 </script>
 {% endblock %}
